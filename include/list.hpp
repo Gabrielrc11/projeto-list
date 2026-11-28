@@ -23,11 +23,54 @@ public:
     using pointer = T*;                //!< Pointer to the value.
     using reference = T&;              //!< reference to the value.
     using const_reference = const T&;  //!< const reference to the value.
+    using const_pointer = const T*;                //!< Pointer to the value.
     using difference_type = std::ptrdiff_t;
     using iterator_category = std::bidirectional_iterator_tag;
 
     // We need friendship so the list<T> class may access the private fields of the iterator.
     friend class list<T>;
+
+  private:
+    const Node * m_ptr;
+
+  public:
+      const_iterator(Node* p = nullptr) {
+	  m_ptr = p;
+      }
+      
+      const_iterator& operator++() {
+	  m_ptr = m_ptr->next;
+	  return *this;
+      }
+
+      const_iterator operator++(int) {
+	  auto n_ptr = *this;
+	  m_ptr = m_ptr->next;
+	  return n_ptr;
+      }
+
+      const_iterator& operator--() {
+	  m_ptr = m_ptr->prev;
+	  return *this;
+      }
+
+      const_iterator operator--(int) {
+	  auto n_ptr = *this;
+	  m_ptr = m_ptr->prev;
+	  return n_ptr;
+      }
+
+      const_reference operator*() const {
+	  return m_ptr->data;
+      }
+      
+      bool operator==(const const_iterator& rhs) const {
+	  return m_ptr == rhs.m_ptr;
+      }
+	  
+      bool operator!=(const const_iterator& rhs) const {
+	  return m_ptr != rhs.m_ptr;
+      }
   };
 
   class iterator {
@@ -42,6 +85,48 @@ public:
 
     // We need friendship so the list<T> class may access the private fields of the iterator.
     friend class list<T>;
+
+    private:
+      Node * m_ptr;
+
+    public:
+      iterator(Node* p = nullptr) {
+	  m_ptr = p;
+      }
+      
+      iterator& operator++() {
+	  m_ptr = m_ptr->next;
+	  return *this;
+      }
+
+      iterator operator++(int) {
+	  auto n_ptr = *this;
+	  m_ptr = m_ptr->next;
+	  return n_ptr;
+      }
+
+      iterator& operator--() {
+	  m_ptr = m_ptr->prev;
+	  return *this;
+      }
+
+      iterator operator--(int) {
+	  auto n_ptr = *this;
+	  m_ptr = m_ptr->prev;
+	  return n_ptr;
+      }
+
+      reference operator*() const {
+	  return m_ptr->data;
+      }
+      
+      bool operator==(const iterator& rhs) const {
+	  return m_ptr == rhs.m_ptr;
+      }
+	  
+      bool operator!=(const iterator& rhs) const {
+	  return m_ptr != rhs.m_ptr;
+      }
   };
 
   //=== Private members.
@@ -51,10 +136,6 @@ private:
   Node* m_tail;  // nó calda.
 
 public:
-  //=== Public interface
-
-  //=== [I] Special members
-  list() {
     /*  Head & tail nodes.
      *     +---+    +---+
      *     |   |--->|   |--+
@@ -65,24 +146,87 @@ public:
      * ===                ===
      *  =                  =
      */
+  //=== Public interface
+
+  //=== [I] Special members
+  list() {
+      m_len = 0;
+      
+      m_head = new Node;
+      m_tail = new Node;
+      
+      m_head->prev = nullptr;
+      m_head->next = m_tail;
+
+      m_tail->prev = m_head;
+      m_tail->next = nullptr;
   }
 
-  explicit list(size_t count) { /* TODO */ }
+  explicit list(size_t count) : list() { 
+      for (size_t i = 0; i < count; ++i) {
+	  Node * n_node = new Node;
+	  n_node->data = T{};
+
+	  n_node->next = m_tail;
+	  n_node->prev = m_tail->prev;
+
+	  m_tail->prev->next = n_node;
+	  m_tail->prev = n_node;
+	  m_len++;
+      }
+  }
+
   template <typename InputIt>
-  list(InputIt first, InputIt last) { /* TODO */ }
-  list(const list& clone_) { /* TODO */ }
-  list(std::initializer_list<T> ilist_) { /* TODO */ }
+  list(InputIt first, InputIt last) : list(std::distance(first,last)) { 
+    Node * target = m_head->next;
+    while(first != last) {
+	target->data = *first;
+	target = target->next;
+	first++;
+    }
+  }
+
+  list(const list& clone_) : list(clone_.size()) { 
+      const Node * target_copy = clone_.begin().m_ptr;
+      Node * target = m_head->next;
+
+      while(target_copy != clone_.m_tail) {
+	  target->data = target_copy->data;
+	  target = target->next;
+	  target_copy = target_copy->next;
+      }
+  }
+
+  list(std::initializer_list<T> ilist_) : list(ilist_.begin(), ilist_.end()) {}
+
+
   ~list() { /* TODO */ }
+
   list& operator=(const list& rhs) { /* TODO */ return *this; }
   list& operator=(std::initializer_list<T> ilist_) { /* TODO */ return *this; }
+
   //=== [II] ITERATORS
-  iterator begin() { /* TODO */ return iterator{}; }
-  const_iterator cbegin() const { /* TODO */ return const_iterator{}; }
-  iterator end() { /* TODO */ return iterator{}; }
-  const_iterator cend() const { /* TODO */ return const_iterator{}; }
+  iterator begin() { 
+      return iterator(m_head->next);
+  }
+  const_iterator begin() const { 
+      return const_iterator(m_head->next);
+  }
+  const_iterator cbegin() const { 
+      return const_iterator(m_head->next);
+  }
+  iterator end() { 
+      return iterator(m_tail);
+  }
+  const_iterator end() const { 
+      return const_iterator(m_tail);
+  }
+  const_iterator cend() const { 
+      return const_iterator(m_tail); 
+  }
   //=== [III] Capacity/Status
-  [[nodiscard]] bool empty() const { /* TODO */ return true; }
-  [[nodiscard]] size_t size() const { /* TODO */ return 0; }
+  [[nodiscard]] bool empty() const { return size() == 0; }
+  [[nodiscard]] size_t size() const { return m_len; }
   //=== [IV] Modifiers
   void clear() { /* TODO */ }
   T front() { /* TODO */ return T{}; }
