@@ -202,7 +202,15 @@ public:
 
   ~list() { /* TODO */ }
 
-  list& operator=(const list& rhs) { /* TODO */ return *this; }
+  list& operator=(const list& rhs) {
+    if (this != &rhs) {
+      for (auto it = rhs.begin(); it != rhs.end(); it++) {
+          push_back(*it);
+      }
+    }
+    return *this;
+  }
+
   list& operator=(std::initializer_list<T> ilist_) { /* TODO */ return *this; }
 
   //=== [II] ITERATORS
@@ -235,7 +243,15 @@ public:
   T back() const { /* TODO */ return T{}; }
 
   void push_front(const T& value_) { /* TODO */ }
-  void push_back(const T& value_) { /* TODO */ }
+  void push_back(const T& value_) {
+    Node* new_node = new Node;
+    new_node->data = value_;
+    new_node->next = m_tail;
+    new_node->prev = m_tail->prev;
+    m_tail->prev->next = new_node;
+    m_tail->prev = new_node;
+    ++m_len;
+  }
   void pop_front() { /* TODO */ }
   void pop_back() { /* TODO */ }
 
