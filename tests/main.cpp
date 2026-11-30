@@ -20,7 +20,7 @@
 #define CTRO_COPY YES
 // Assign operator, as in vec1 = vec2;
 #define ASSIGN_OP           YES
-#define ASSIGN_RANGE        NO
+#define ASSIGN_RANGE        YES
 #define ASSIGN_INITIALISZER NO
 // Initializer list assignment, as in vector<int> vec = { 1, 2, 3 };
 #define INITIALISZER_ASSIGNMENT NO

@@ -236,7 +236,17 @@ public:
   [[nodiscard]] bool empty() const { return size() == 0; }
   [[nodiscard]] size_t size() const { return m_len; }
   //=== [IV] Modifiers
-  void clear() { /* TODO */ }
+  void clear() { 
+    Node* curr = m_head->next;
+    while (curr != m_tail) {
+      Node* next = curr->next;
+      delete curr;
+      curr = next;
+    }
+    m_head->next = m_tail;
+    m_tail->prev = m_head;
+    m_len = 0;
+  }
   T front() { /* TODO */ return T{}; }
   T front() const { /* TODO */ return T{}; }
   T back() { /* TODO */ return T{}; }
@@ -257,7 +267,13 @@ public:
 
   //=== [IV-a] MODIFIERS W/ ITERATORS
   template <class InItr>
-  void assign(InItr first_, InItr last_) { /* TODO */ }
+  void assign(InItr first_, InItr last_) {
+    clear();
+    while (first_ != last_) {
+      push_back(*first_);
+      first_++;
+    }
+  }
   void assign(std::initializer_list<T> ilist_) { /* TODO */ }
 
   iterator insert(iterator pos_, const T& value_) { /* TODO */ return iterator{}; }
