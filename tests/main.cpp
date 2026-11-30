@@ -187,6 +187,7 @@ int main() {
     for (auto it = list.cbegin(); it != list.cend(); ++i)
       EXPECT_EQ(i + 1, *it++);
   }
+
 #endif
 
 #if CTRO_RANGE
