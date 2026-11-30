@@ -274,7 +274,12 @@ public:
       first_++;
     }
   }
-  void assign(std::initializer_list<T> ilist_) { /* TODO */ }
+  void assign(std::initializer_list<T> ilist_) {
+    clear();
+    for (auto it = ilist_.begin(); it != ilist_.end(); it++) {
+      push_back(*it);
+    }
+  }
 
   iterator insert(iterator pos_, const T& value_) { /* TODO */ return iterator{}; }
   template <typename InItr>

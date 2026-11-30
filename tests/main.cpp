@@ -21,7 +21,7 @@
 // Assign operator, as in vec1 = vec2;
 #define ASSIGN_OP           YES
 #define ASSIGN_RANGE        YES
-#define ASSIGN_INITIALISZER NO
+#define ASSIGN_INITIALISZER YES
 // Initializer list assignment, as in vector<int> vec = { 1, 2, 3 };
 #define INITIALISZER_ASSIGNMENT NO
 // Size method
