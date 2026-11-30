@@ -8,10 +8,10 @@
 #define NO  0
 
 // Test default ctro's size and capacity initial values.
-#define DEFAULT_CTRO NO
+#define DEFAULT_CTRO YES
 // Ctro that receives a size as argument. It crates an empty vector with size
 // elements.
-#define CTRO_SIZE NO
+#define CTRO_SIZE YES
 // Ctro that receives a list of values as its initial value.
 #define LIST_CTRO NO
 // Ctro that receives a range of values as its initial value.
