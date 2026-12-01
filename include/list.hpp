@@ -270,8 +270,24 @@ public:
     m_tail->prev = new_node;
     ++m_len;
   }
-  void pop_front() { /* TODO */ }
-  void pop_back() { /* TODO */ }
+  void pop_front() {
+    Node* curr = m_head->next;
+    if (curr != m_tail) {
+      m_head->next = curr->next;
+      curr->next->prev = m_head;
+      delete curr;
+      m_len--;
+    }
+  }
+  void pop_back() {
+    Node* curr = m_tail->prev;
+    if (curr != m_head) {
+      m_tail->prev = curr->prev;
+      curr->prev->next = m_tail;
+      delete curr;
+      m_len--;
+    }
+  }
 
   //=== [IV-a] MODIFIERS W/ ITERATORS
   template <class InItr>

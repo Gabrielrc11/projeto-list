@@ -32,8 +32,8 @@
 #define PUSH_BACK  YES
 #define PUSH_FRONT YES
 // Pop back method
-#define POP_BACK  NO
-#define POP_FRONT NO
+#define POP_BACK  YES
+#define POP_FRONT YES
 // Reference front, as in vec.front() = 3;
 #define REF_FRONT   NO
 #define FRONT       NO
