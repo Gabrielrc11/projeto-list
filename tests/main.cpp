@@ -29,23 +29,23 @@
 // Clear method
 #define CLEAR YES
 // Push back method
-#define PUSH_BACK  NO
-#define PUSH_FRONT NO
+#define PUSH_BACK  YES
+#define PUSH_FRONT YES
 // Pop back method
 #define POP_BACK  YES
 #define POP_FRONT YES
 // Reference front, as in vec.front() = 3;
-#define REF_FRONT   NO
-#define FRONT       NO
+#define REF_FRONT   YES
+#define FRONT       YES
 #define FRONT_CONST YES
 // Const front, as in x = vec.front();
 #define CONST_FRONT YES
 // Reference back, as in vec.back() = 3;
-#define REF_BACK   NO
-#define BACK       NO
+#define REF_BACK   YES
+#define BACK       YES
 #define BACK_CONST YES
 // Const back, as in x = vec.back();
-#define CONST_BACK NO
+#define CONST_BACK YES
 #define OP_EQUAL   NO
 #define OP_NEQUAL  NO
 // Assign `count` elements with `value` to the vector: vec.assign(3,value);
