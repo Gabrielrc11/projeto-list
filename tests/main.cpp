@@ -13,24 +13,24 @@
 // elements.
 #define CTRO_SIZE YES
 // Ctro that receives a list of values as its initial value.
-#define LIST_CTRO NO
+#define LIST_CTRO YES
 // Ctro that receives a range of values as its initial value.
-#define CTRO_RANGE NO
+#define CTRO_RANGE YES
 // Copy Ctro: creates a vector based on another passed in as argument.
-#define CTRO_COPY NO
+#define CTRO_COPY YES
 // Assign operator, as in vec1 = vec2;
-#define ASSIGN_OP           NO
-#define ASSIGN_RANGE        NO
-#define ASSIGN_INITIALISZER NO
+#define ASSIGN_OP           YES
+#define ASSIGN_RANGE        YES
+#define ASSIGN_INITIALISZER YES
 // Initializer list assignment, as in vector<int> vec = { 1, 2, 3 };
-#define INITIALISZER_ASSIGNMENT NO
+#define INITIALISZER_ASSIGNMENT YES
 // Size method
-#define SIZE NO
+#define SIZE YES
 // Clear method
-#define CLEAR NO
+#define CLEAR YES
 // Push back method
-#define PUSH_BACK  NO
-#define PUSH_FRONT NO
+#define PUSH_BACK  YES
+#define PUSH_FRONT YES
 // Pop back method
 #define POP_BACK  NO
 #define POP_FRONT NO

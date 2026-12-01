@@ -202,7 +202,15 @@ public:
 
   ~list() { /* TODO */ }
 
-  list& operator=(const list& rhs) { /* TODO */ return *this; }
+  list& operator=(const list& rhs) {
+    if (this != &rhs) {
+      for (auto it = rhs.begin(); it != rhs.end(); it++) {
+          push_back(*it);
+      }
+    }
+    return *this;
+  }
+
   list& operator=(std::initializer_list<T> ilist_) { /* TODO */ return *this; }
 
   //=== [II] ITERATORS
@@ -228,21 +236,58 @@ public:
   [[nodiscard]] bool empty() const { return size() == 0; }
   [[nodiscard]] size_t size() const { return m_len; }
   //=== [IV] Modifiers
-  void clear() { /* TODO */ }
+  void clear() { 
+    Node* curr = m_head->next;
+    while (curr != m_tail) {
+      Node* next = curr->next;
+      delete curr;
+      curr = next;
+    }
+    m_head->next = m_tail;
+    m_tail->prev = m_head;
+    m_len = 0;
+  }
   T front() { /* TODO */ return T{}; }
   T front() const { /* TODO */ return T{}; }
   T back() { /* TODO */ return T{}; }
   T back() const { /* TODO */ return T{}; }
 
-  void push_front(const T& value_) { /* TODO */ }
-  void push_back(const T& value_) { /* TODO */ }
+  void push_front(const T& value_) { 
+    Node* new_node = new Node;
+    new_node->data = value_;
+    new_node->next = m_head->next;
+    new_node->prev = m_head;
+    m_head->next->prev = new_node;
+    m_head->next = new_node;
+    ++m_len;  
+  }
+  void push_back(const T& value_) {
+    Node* new_node = new Node;
+    new_node->data = value_;
+    new_node->next = m_tail;
+    new_node->prev = m_tail->prev;
+    m_tail->prev->next = new_node;
+    m_tail->prev = new_node;
+    ++m_len;
+  }
   void pop_front() { /* TODO */ }
   void pop_back() { /* TODO */ }
 
   //=== [IV-a] MODIFIERS W/ ITERATORS
   template <class InItr>
-  void assign(InItr first_, InItr last_) { /* TODO */ }
-  void assign(std::initializer_list<T> ilist_) { /* TODO */ }
+  void assign(InItr first_, InItr last_) {
+    clear();
+    while (first_ != last_) {
+      push_back(*first_);
+      first_++;
+    }
+  }
+  void assign(std::initializer_list<T> ilist_) {
+    clear();
+    for (auto it = ilist_.begin(); it != ilist_.end(); it++) {
+      push_back(*it);
+    }
+  }
 
   iterator insert(iterator pos_, const T& value_) { /* TODO */ return iterator{}; }
   template <typename InItr>
