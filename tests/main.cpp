@@ -29,21 +29,21 @@
 // Clear method
 #define CLEAR YES
 // Push back method
-#define PUSH_BACK  YES
-#define PUSH_FRONT YES
+#define PUSH_BACK  NO
+#define PUSH_FRONT NO
 // Pop back method
 #define POP_BACK  NO
 #define POP_FRONT NO
 // Reference front, as in vec.front() = 3;
 #define REF_FRONT   NO
 #define FRONT       NO
-#define FRONT_CONST NO
+#define FRONT_CONST YES
 // Const front, as in x = vec.front();
-#define CONST_FRONT NO
+#define CONST_FRONT YES
 // Reference back, as in vec.back() = 3;
 #define REF_BACK   NO
 #define BACK       NO
-#define BACK_CONST NO
+#define BACK_CONST YES
 // Const back, as in x = vec.back();
 #define CONST_BACK NO
 #define OP_EQUAL   NO

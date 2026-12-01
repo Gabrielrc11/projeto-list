@@ -247,10 +247,19 @@ public:
     m_tail->prev = m_head;
     m_len = 0;
   }
-  T front() { /* TODO */ return T{}; }
-  T front() const { /* TODO */ return T{}; }
-  T back() { /* TODO */ return T{}; }
-  T back() const { /* TODO */ return T{}; }
+
+  T front() { 
+      return T{*begin()}; 
+  }
+  T front() const { 
+      return T{*cbegin()}; 
+  }
+  T back() { 
+      return T{*(--end())}; 
+  }
+  T back() const { 
+      return T{*(--cend())}; 
+  }
 
   void push_front(const T& value_) { 
     Node* new_node = new Node;
