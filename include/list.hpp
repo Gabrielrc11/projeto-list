@@ -335,12 +335,42 @@ public:
 //=== [VI] OPETARORS
 template <typename T>
 inline bool operator==(const sc::list<T>& l1_, const sc::list<T>& l2_) {
-  /* TODO */ return true;
+  if (l1_.size() != l2_.size()) {
+    return false;
+  }
+
+  auto it1 = l1_.begin();
+  auto it2 = l2_.begin();
+
+  while (it1 != l1_.end()) {
+    if (*it1 != *it2) {
+      return false;
+    }
+    it1++;
+    it2++;
+  }
+
+  return true;
 }
 
 template <typename T>
 inline bool operator!=(const sc::list<T>& l1_, const sc::list<T>& l2_) {
-  /* TODO */ return true;
+  if (l1_.size() != l2_.size()) {
+    return true;
+  }
+
+  auto it1 = l1_.begin();
+  auto it2 = l2_.begin();
+
+  while (it1 != l1_.end()) {
+    if (*it1 != *it2) {
+      return true;
+    }
+    it1++;
+    it2++;
+  }
+
+  return false;
 }
 }  // namespace sc
 #endif
