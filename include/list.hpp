@@ -252,7 +252,15 @@ public:
   T back() { /* TODO */ return T{}; }
   T back() const { /* TODO */ return T{}; }
 
-  void push_front(const T& value_) { /* TODO */ }
+  void push_front(const T& value_) { 
+    Node* new_node = new Node;
+    new_node->data = value_;
+    new_node->next = m_head->next;
+    new_node->prev = m_head;
+    m_head->next->prev = new_node;
+    m_head->next = new_node;
+    ++m_len;  
+  }
   void push_back(const T& value_) {
     Node* new_node = new Node;
     new_node->data = value_;

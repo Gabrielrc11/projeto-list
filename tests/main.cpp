@@ -23,14 +23,14 @@
 #define ASSIGN_RANGE        YES
 #define ASSIGN_INITIALISZER YES
 // Initializer list assignment, as in vector<int> vec = { 1, 2, 3 };
-#define INITIALISZER_ASSIGNMENT NO
+#define INITIALISZER_ASSIGNMENT YES
 // Size method
-#define SIZE NO
+#define SIZE YES
 // Clear method
-#define CLEAR NO
+#define CLEAR YES
 // Push back method
-#define PUSH_BACK  NO
-#define PUSH_FRONT NO
+#define PUSH_BACK  YES
+#define PUSH_FRONT YES
 // Pop back method
 #define POP_BACK  NO
 #define POP_FRONT NO
