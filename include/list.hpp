@@ -1,9 +1,11 @@
 #ifndef LIST_HPP
 #define LIST_HPP
 
+#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <iterator>
+#include <stdexcept>
 
 namespace sc {
 template <typename T>
@@ -212,7 +214,10 @@ public:
     return *this;
   }
 
-  list& operator=(std::initializer_list<T> ilist_) { /* TODO */ return *this; }
+  list& operator=(std::initializer_list<T> ilist_) { 
+      assign(ilist_);
+      return *this;
+  }
 
   //=== [II] ITERATORS
   iterator begin() { 
@@ -344,14 +349,85 @@ public:
     return insert(cpos_, ilist_.begin(), ilist_.end());
   }
 
-  iterator erase(iterator it_) { /* TODO */ return iterator{}; }
-  iterator erase(iterator start, iterator end) { /* TODO */ return iterator{}; }
+  iterator erase(iterator it_) {  
+      Node * target = it_.m_ptr;
+      if (target == m_head) {
+	  throw std::out_of_range("HEAD cannot be erased.");
+      }
+
+      if (target == m_tail) {
+	  throw std::out_of_range("TAIL cannot be erased.");
+      }
+
+      target->prev->next = target->next;
+      target->next->prev = target->prev;
+      Node * next = target->next;
+
+      delete target;
+      --m_len;
+
+      return iterator(next); 
+  }
+  iterator erase(iterator start, iterator end) { 
+      while (start != end) {
+	  erase(start++);
+      }
+      return end; 
+  }
 
   //=== [V] UTILITY METHODS
   void merge(list& other) {}
-  void splice(const_iterator pos, list& other) {}
-  void reverse() {}
-  void unique() {}
+  void splice(const_iterator pos, list& other) {
+      if (this == &other || other.empty()) {
+	  return;
+      }
+
+      Node * first_other = other.m_head->next;
+      Node * last_other = other.m_tail->prev;
+      Node * before_pos = const_cast<Node*>(pos.m_ptr)->prev;
+      Node * actual_pos = const_cast<Node*>(pos.m_ptr);
+      m_len += other.m_len;
+
+      before_pos->next = first_other;
+      first_other->prev = before_pos;
+
+      actual_pos->prev = last_other;
+      last_other->next = actual_pos;
+
+      other.m_head->next = other.m_tail;
+      other.m_tail->prev = other.m_head;
+      other.m_len = 0;
+  }
+  void reverse() {
+      if (empty()) {
+	  return;
+      }
+      iterator first = begin();
+      iterator last = --end();
+      while (first != last) {
+	  auto swap = first.m_ptr->data;
+	  first.m_ptr->data = last.m_ptr->data;
+	  last.m_ptr->data = swap;
+
+	  if (++first == last) {
+	      break;
+	  }
+	  --last;
+      }
+  }
+  void unique() {
+      if (empty() || size() == 1) {
+	  return;
+      }
+      iterator runner = ++begin();
+      while (runner.m_ptr != m_tail) {
+	  if (runner.m_ptr->data == runner.m_ptr->prev->data) {
+	      runner = erase(runner);
+	  } else {
+	      ++runner;
+	  }
+      }
+  }
   void sort() {}
 };
 
