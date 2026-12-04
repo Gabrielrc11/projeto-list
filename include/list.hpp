@@ -204,6 +204,7 @@ public:
 
   list& operator=(const list& rhs) {
     if (this != &rhs) {
+      clear();
       for (auto it = rhs.begin(); it != rhs.end(); it++) {
           push_back(*it);
       }
@@ -314,12 +315,34 @@ public:
     }
   }
 
-  iterator insert(iterator pos_, const T& value_) { /* TODO */ return iterator{}; }
-  template <typename InItr>
-  iterator insert(iterator pos_, InItr first_, InItr last_) { /* TODO */
-    return iterator{};
+  iterator insert(iterator pos_, const T& value_) {
+    Node* curr = pos_.m_ptr;
+    Node* prev = curr->prev;
+    Node* new_ = new Node{value_, prev, curr};
+    prev->next = new_;
+    curr->prev = new_;
+    m_len++;
+
+    return iterator{new_}; 
   }
-  iterator insert(iterator cpos_, std::initializer_list<T> ilist_) { /* TODO */ return iterator{}; }
+  template <typename InItr>
+  iterator insert(iterator pos_, InItr first_, InItr last_) {
+    iterator first_inserted = pos_;
+    bool inserted = false;
+    while (first_ != last_) {
+      iterator it = insert(pos_, *first_);
+      if (!inserted) {
+        first_inserted = it;
+        inserted = true;
+      }
+      ++first_;
+    }
+
+    return first_inserted;
+  }
+  iterator insert(iterator cpos_, std::initializer_list<T> ilist_) {
+    return insert(cpos_, ilist_.begin(), ilist_.end());
+  }
 
   iterator erase(iterator it_) { /* TODO */ return iterator{}; }
   iterator erase(iterator start, iterator end) { /* TODO */ return iterator{}; }
@@ -335,12 +358,42 @@ public:
 //=== [VI] OPETARORS
 template <typename T>
 inline bool operator==(const sc::list<T>& l1_, const sc::list<T>& l2_) {
-  /* TODO */ return true;
+  if (l1_.size() != l2_.size()) {
+    return false;
+  }
+
+  auto it1 = l1_.begin();
+  auto it2 = l2_.begin();
+
+  while (it1 != l1_.end()) {
+    if (*it1 != *it2) {
+      return false;
+    }
+    it1++;
+    it2++;
+  }
+
+  return true;
 }
 
 template <typename T>
 inline bool operator!=(const sc::list<T>& l1_, const sc::list<T>& l2_) {
-  /* TODO */ return true;
+  if (l1_.size() != l2_.size()) {
+    return true;
+  }
+
+  auto it1 = l1_.begin();
+  auto it2 = l2_.begin();
+
+  while (it1 != l1_.end()) {
+    if (*it1 != *it2) {
+      return true;
+    }
+    it1++;
+    it2++;
+  }
+
+  return false;
 }
 }  // namespace sc
 #endif

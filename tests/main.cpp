@@ -46,35 +46,35 @@
 #define BACK_CONST YES
 // Const back, as in x = vec.back();
 #define CONST_BACK YES
-#define OP_EQUAL   NO
-#define OP_NEQUAL  NO
+#define OP_EQUAL   YES
+#define OP_NEQUAL  YES
 // Assign `count` elements with `value` to the vector: vec.assign(3,value);
-#define ASSIGN_COUNT_VALUES NO
+#define ASSIGN_COUNT_VALUES YES
 // Const index access operator, as in x = vec[3];
-#define CONST_INDEX_OP NO
+#define CONST_INDEX_OP YES
 // Reference index access operator, as in vec[3] = x;
-#define REF_INDEX_OP NO
+#define REF_INDEX_OP YES
 // Const index access operator with bounds check, as in x = vec.at(3);
-#define CONST_AT_INDEX NO
+#define CONST_AT_INDEX YES
 // Reference index access operator with bounds check, as in vec.at(3) = x;
-#define REF_AT_INDEX NO
+#define REF_AT_INDEX YES
 // Reserve methos, that increases the vector storage capacity explicitly.
-#define RESERVE NO
+#define RESERVE YES
 // Storage capacity of the vector.
-#define CAPACITY NO
+#define CAPACITY YES
 // Shrink storage memory so that the capacity is the same as the # of elements
 // currently stored.
-#define SHRINK NO
+#define SHRINK YES
 // Equality operator
-#define EQUAL_OP NO
+#define EQUAL_OP YES
 // Different operator
-#define DIFFERENT_OP NO
+#define DIFFERENT_OP YES
 // Insert a single values before pos
-#define INSERT_SINGLE_VALUE NO
+#define INSERT_SINGLE_VALUE YES
 // Insert a range of elements before pos
-#define INSERT_RANGE NO
+#define INSERT_RANGE YES
 // Insert a initializer list of elements before pos
-#define INSERT_INITIALIZER NO
+#define INSERT_INITIALIZER YES
 // Erase a range of elements begining at pos
 #define ERASE_RANGE NO
 // Erase a single values at pos
