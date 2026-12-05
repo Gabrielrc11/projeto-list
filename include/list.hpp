@@ -202,7 +202,11 @@ public:
   list(std::initializer_list<T> ilist_) : list(ilist_.begin(), ilist_.end()) {}
 
 
-  ~list() { /* TODO */ }
+  ~list() {
+    clear();
+    delete m_head;
+    delete m_tail;
+  }
 
   list& operator=(const list& rhs) {
     if (this != &rhs) {
@@ -376,7 +380,40 @@ public:
   }
 
   //=== [V] UTILITY METHODS
-  void merge(list& other) {}
+  void merge(list& other) {
+    Node* curr_a = m_head->next;
+    Node* curr_b = other.m_head->next;
+
+    while (curr_a != m_tail && curr_b != other.m_tail) {
+      if (curr_b->data < curr_a->data) {
+        Node* next_b = curr_b->next;
+
+        curr_b->prev = curr_a->prev;
+        curr_b->next = curr_a;
+        curr_a->prev->next = curr_b;
+        curr_a->prev = curr_b;
+
+        curr_b = next_b;
+      } else {
+        curr_a = curr_a->next;
+      }
+    }
+
+    if (curr_b != other.m_tail) {
+      Node* last_b = other.m_tail->prev;
+
+      m_tail->prev->next = curr_b;
+      curr_b->prev = m_tail->prev;
+
+      last_b->next = m_tail;
+      m_tail->prev = last_b;
+    }
+
+    m_len += other.m_len;
+    other.m_head->next = other.m_tail;
+    other.m_tail->prev = other.m_head;
+    other.m_len = 0;
+  }
   void splice(const_iterator pos, list& other) {
       if (this == &other || other.empty()) {
 	  return;
@@ -442,7 +479,7 @@ inline bool operator==(const sc::list<T>& l1_, const sc::list<T>& l2_) {
   auto it2 = l2_.begin();
 
   while (it1 != l1_.end()) {
-    if (*it1 != *it2) {
+    if (!(*it1 == *it2)) {
       return false;
     }
     it1++;
@@ -462,7 +499,7 @@ inline bool operator!=(const sc::list<T>& l1_, const sc::list<T>& l2_) {
   auto it2 = l2_.begin();
 
   while (it1 != l1_.end()) {
-    if (*it1 != *it2) {
+    if (!(*it1 == *it2)) {
       return true;
     }
     it1++;
