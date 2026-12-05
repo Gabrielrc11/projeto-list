@@ -2,9 +2,16 @@
 
 Preencha os dados abaixo para identificar a autoria do trabalho.
 
-- Nome: Gabriel Henrique Rocha de Carvalho / Leandro...
-- Email: gabrielhenriquerc11@gmail.com / ...
-- Turma: T01
+- Nome: Gabriel Henrique Rocha de Carvalho / Leandro Antony Batista Lemos
+- Email: gabrielhenriquerc11@gmail.com / leanttonny@gmail.com
+- Turma: DM0119 - ESTRUTURA DE DADOS BÁSICAS I - T01 (2026.2)
+
+## Troca de duplsa
+Os dois discentes presentes na dupla atual deste projeto estavam em duplas diferentes no projeto da unidade 1.
+
+### Duplas anteriores
+- **Leandro Antony** e Maria Alice 
+- **Gabriel Henrique** e ...
 
 ## Indique quais métodos das classes abaixo foram implementados
 
@@ -70,7 +77,7 @@ Marque cada item abaixo com os seguintes símbolos
 - [✅] `splice(pos,other)` (8 credits)
 - [✅] `reverse()` (8 credits)
 - [✅] `unique()` (8 credits)
-- [❌] `sort()` (8 credits)
+- [✅] `sort()` (8 credits)
 
 ## Implementação do Iterator
 
@@ -89,19 +96,11 @@ Marque cada item abaixo com os seguintes símbolos
 
 ## Dificuldades encontradas
 
-Descreva aqui eventuais dificuldades que você enfrentou ao desenolver o projeto.
-
-Aqui alguns exemplos (não exaustivos) de possíveis dificuldades:
-
-- Sintaxe do C++ da linguagem,
-- Ferramentas utilizadas,
-- Mecanismos de submissão,
-- Dificuldade com os algoritmos,
-- Problemas pessoais,
-- Outra forma não citada acima.
+Algumas dificuldades enfrentadas ao longo da implementação da lista duplamente encadeada foram relacionadas à maneira como se estruturar inicialmente a lista encadeada e levemente sobre manipular os nodos dentro dela de acordo com o que as funções necessitavam.
 
 ## Utilização de Inteligência Artificial
 
+A utilização de ferramentas de Inteligência Artificial durante o desenvolvimento do projeto consistiu no auxílio em debug de alguns problemas encontrados ao longo da implementações e também para direcionamento de pesquisas sobre a estruturação da lista duplamente encadeada.
 Gabriel: Utilizei o Gemini para debugar em alguns momentos
 
 ---

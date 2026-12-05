@@ -130,7 +130,7 @@
 #define MERGE     YES
 #define SPLICE    YES
 #define UNIQUE    YES
-#define SORT      NO
+#define SORT      YES
 #define REVERSE   YES
 
 // ============================================================================
@@ -781,7 +781,6 @@ int main() {
     BEGIN_TEST(tm, "Reverse", "Checking the reverse methos");
     // Regular case odd list length
     which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-    std::cout << list.size() << "\n";
     list.reverse();
     EXPECT_EQ(list, (which_lib::list<int>{ 5, 4, 3, 2, 1 }));
     // Regular case even list length
