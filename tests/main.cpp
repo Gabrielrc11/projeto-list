@@ -127,7 +127,7 @@
 // Different operator. it1 != it2
 #define DIFFERENT YES
 
-#define MERGE     NO
+#define MERGE     YES
 #define SPLICE    YES
 #define UNIQUE    YES
 #define SORT      NO
