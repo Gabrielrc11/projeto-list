@@ -201,7 +201,6 @@ public:
 
   list(std::initializer_list<T> ilist_) : list(ilist_.begin(), ilist_.end()) {}
 
-
   ~list() {
     clear();
     delete m_head;
@@ -381,6 +380,9 @@ public:
 
   //=== [V] UTILITY METHODS
   void merge(list& other) {
+    if (this == &other) {
+	return;
+    }
     Node* curr_a = m_head->next;
     Node* curr_b = other.m_head->next;
 
@@ -435,6 +437,8 @@ public:
       other.m_tail->prev = other.m_head;
       other.m_len = 0;
   }
+
+
   void reverse() {
       if (empty()) {
 	  return;
@@ -465,7 +469,63 @@ public:
 	  }
       }
   }
-  void sort() {}
+
+  const_iterator middle() {
+      const_iterator mid = cbegin();
+      for (size_t i = 0; i < size()/2; ++i) {
+	  ++mid;
+      }
+      return mid;
+  }
+
+  void splice(const_iterator pos, list& other, const_iterator first, const_iterator last) { // Built for merge_sort
+
+      if (this == &other || first == last) {
+	  return;
+      }
+      Node * first_node = const_cast<Node*>(first.m_ptr);
+      Node * last_node = const_cast<Node*>(last.m_ptr->prev);
+
+      Node * before_first = first_node->prev;
+      Node * after_last = const_cast<Node*>(last.m_ptr);
+
+      Node * before_pos = const_cast<Node*>(pos.m_ptr)->prev;
+      Node * actual_pos = const_cast<Node*>(pos.m_ptr);
+
+      size_t counter = 0;
+      for (auto it = first; it != last; ++it) {
+	  ++counter;
+      }
+
+      before_first->next = after_last;
+      after_last->prev = before_first;
+
+      before_pos->next = first_node;
+      first_node->prev = before_pos;
+
+      actual_pos->prev = last_node;
+      last_node->next = actual_pos;
+
+      m_len += counter;
+      other.m_len -= counter;
+  }
+  
+  void sort() {
+      if (empty() || size() == 1) {
+	  return;
+      }
+
+      list other;
+      
+      const_iterator mid = middle();
+
+      other.splice(other.cend(), *this, mid, cend());
+
+      this->sort();
+      other.sort();
+
+      this->merge(other);
+  }
 };
 
 //=== [VI] OPETARORS
