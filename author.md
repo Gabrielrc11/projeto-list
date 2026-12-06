@@ -103,6 +103,49 @@ Algumas dificuldades enfrentadas ao longo da implementação da lista duplamente
 A utilização de ferramentas de Inteligência Artificial durante o desenvolvimento do projeto consistiu no auxílio em debug de alguns problemas encontrados ao longo da implementações e também para direcionamento de pesquisas sobre a estruturação da lista duplamente encadeada.
 Gabriel: Utilizei o Gemini para debugar em alguns momentos
 
+## Divisão de tarefas
+
+A divisão do trabalho entre a dupla foi feita por métodos implementados no `list.hpp`.
+
+### Classes Iterator do `list.hpp`
+
+| Classe | Descrição | Responsável |
+|--------|-----------|-------------|
+| `iterator` | Define um iterador bidirecional que permite acessar e alterar os elementos da lista, implementando todos os seus métodos e operadores. | Leandro Antony |
+| `const_iterator` | Define um iterador bidirecional constante, que permite acessar os elementos da lista sem modificá-los, implementando todos os seus métodos e operadores. | Leandro Antony |
+
+### Métodos do `list.hpp`
+
+| Método | Descrição | Responsável |
+|--------|-----------|-------------|
+| `Construtores` | Constroem a lista por padrão, por quantidade de elementos, por intervalo de iteradores, por cópia de outra lista ou por uma lista de inicialização. | Leandro Antony |
+| `Destrutor` | Destrói a lista, desalocando os nós que armazenam os elementos e os nós sentinelas. | Gabriel Henrique |
+| `operator=` | Substitui o conteúdo da lista por meio de atribuição de outra lista ou de uma lista de inicialização. | Gabriel Henrique |
+| `begin()` | Retorna um iterador para o primeiro elemento da lista. | Leandro Antony |
+| `cbegin()` | Retorna um iterador constante para o primeiro elemento da lista. | Leandro Antony |
+| `end()` | Retorna um iterador para a posição após o último elemento da lista. | Leandro Antony |
+| `cend()` | Retorna um iterador constante para a posição após o último elemento da lista. | Leandro Antony |
+| `empty()` | Retorna um valor booleano indicando se a lista está vazia. | Leandro Antony |
+| `size()` | Retorna a quantidade de elementos armazenados na lista. | Leandro Antony |
+| `clear()` | Remove todos os elementos da lista, desalocando seus nós e mantendo os nós sentinelas. | Leandro Antony |
+| `front()` | Retorna uma cópia do primeiro elemento da lista, com versões para listas constantes e não constantes. | Leandro Antony |
+| `back()` | Retorna uma cópia do último elemento da lista, com versões para listas constantes e não constantes. | Leandro Antony |
+| `push_front()` | Insere um elemento no início da lista. | Gabriel Henrique |
+| `push_back()` | Insere um elemento no final da lista. | Gabriel Henrique |
+| `pop_front()` | Remove o primeiro elemento da lista, caso exista. | Gabriel Henrique |
+| `pop_back()` | Remove o último elemento da lista, caso exista. | Gabriel Henrique |
+| `assign()` | Substitui o conteúdo da lista pelos elementos de um intervalo de iteradores ou de uma lista de inicialização. | Gabriel Henrique |
+| `insert()` | Insere um elemento, um intervalo de elementos ou uma lista de inicialização antes de uma posição informada. | Gabriel Henrique |
+| `erase()` | Remove um elemento ou um intervalo de elementos da lista com base em iteradores. | Leandro Antony |
+| `merge()` | Combina duas listas ordenadas em uma única lista ordenada, transferindo os nós sem copiar seus valores. | Gabriel Henrique |
+| `splice()` | Transfere todos os elementos ou um intervalo de nós de outra lista para uma posição especificada, sem copiar ou destruir os elementos. | Leandro Antony |
+| `reverse()` | Inverte a ordem dos valores armazenados na lista por meio da troca dos valores dos nós simétricos. | Leandro Antony |
+| `unique()` | Remove elementos duplicados consecutivos da lista. | Leandro Antony |
+| `middle()` | Retorna um iterador constante para a posição central da lista. | Leandro Antony |
+| `sort()` | Ordena os elementos da lista em ordem crescente utilizando o algoritmo Merge Sort. | Leandro Antony |
+| `operator==` | Retorna um valor booleano indicando se duas listas possuem o mesmo tamanho e elementos iguais nas mesmas posições. | Gabriel Henrique |
+| `operator!=` | Retorna um valor booleano indicando se duas listas são diferentes. | Gabriel Henrique |
+
 ---
 
 &copy; DIMAp/UFRN 2021-2026.
