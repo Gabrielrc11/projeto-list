@@ -11,7 +11,7 @@ Os dois discentes presentes na dupla atual deste projeto estavam em duplas difer
 
 ### Duplas anteriores
 - **Leandro Antony** e Maria Alice 
-- **Gabriel Henrique** e ...
+- **Gabriel Henrique** (Sozinho) 
 
 ## Indique quais métodos das classes abaixo foram implementados
 
